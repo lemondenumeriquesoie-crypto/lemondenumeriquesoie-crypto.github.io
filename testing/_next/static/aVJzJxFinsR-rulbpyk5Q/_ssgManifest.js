@@ -1,1 +1,0 @@
-self.__SSG_MANIFEST=new Set(["\u002Fatelier\u002F[id]","\u002Fsite\u002F[slug]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
