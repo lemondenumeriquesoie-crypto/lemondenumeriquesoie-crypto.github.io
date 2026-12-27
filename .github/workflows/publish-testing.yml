@@ -28,8 +28,8 @@ jobs:
           set -euo pipefail
           ARCHIVE="/tmp/testing-site.tar.gz"
           curl -fL --retry 4 --retry-delay 3 --retry-all-errors -o "$ARCHIVE" \
-            "https://tar1.tempfilestorage.link/public/2026-12-27/d4125e42-3254-48b0-bb61-36925fc00d38/testing-site.tar.gz"
-          echo "c91ed62b736862f9188cde04dbfa753ad319151af7d3256d126e54aa51968eeb  $ARCHIVE" | sha256sum -c -
+            "https://tar5.tempfilestorage.link/public/2026-12-27/68a83d7c-9191-4e2e-a6ff-e9bb20625f10/testing-site.tar.gz"
+          echo "68d2381a062b3f29d5750fd52eddbde37cfa2198cb8dc31292262095151529cc  $ARCHIVE" | sha256sum -c -
           rm -rf /tmp/testing-next
           mkdir -p /tmp/testing-next
           tar -xzf "$ARCHIVE" -C /tmp/testing-next
@@ -39,6 +39,8 @@ jobs:
           test -f /tmp/testing-next/404.html
           test -f /tmp/testing-next/models/character.glb
           test -f /tmp/testing-next/atelier/evasion/index.html
+          test -f /tmp/testing-next/sounds/gym.ogg
+          test -f /tmp/testing-next/sounds/smile.ogg
 
       - name: Publish under /testing/ without touching the showcase
         run: |
