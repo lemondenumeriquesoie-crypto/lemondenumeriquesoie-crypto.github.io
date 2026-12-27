@@ -28,8 +28,8 @@ jobs:
           set -euo pipefail
           ARCHIVE="/tmp/testing-site.tar.gz"
           curl -fL --retry 4 --retry-delay 3 --retry-all-errors -o "$ARCHIVE" \
-            "https://tar7.tempfilestorage.link/public/2026-12-27/40b3679a-803e-45c8-ad0d-9dfc67d5150b/testing-site.tar.gz"
-          echo "01def7192c5e83175e6c915cf26428159b7f0aa77945cc3800b6c90dca5a0037  $ARCHIVE" | sha256sum -c -
+            "https://tar1.tempfilestorage.link/public/2026-12-27/af8c463f-35c9-4f95-bec6-a9bddecd98a7/testing-site.tar.gz"
+          echo "7fb0ca99bd215af47347cc71cd147c4af1d6465c8f3977356d938991df5297f5  $ARCHIVE" | sha256sum -c -
           rm -rf /tmp/testing-next
           mkdir -p /tmp/testing-next
           tar -xzf "$ARCHIVE" -C /tmp/testing-next
@@ -38,6 +38,7 @@ jobs:
           test -f /tmp/testing-next/site/index.html
           test -f /tmp/testing-next/404.html
           test -f /tmp/testing-next/hdri/gym_01.hdr
+          test -f /tmp/testing-next/hdri/yoga_room.hdr
           test -f /tmp/testing-next/scans/croissant/croissant.gltf
 
       - name: Publish under /testing/ without touching the showcase
