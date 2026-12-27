@@ -28,8 +28,8 @@ jobs:
           set -euo pipefail
           ARCHIVE="/tmp/testing-site.tar.gz"
           curl -fL --retry 4 --retry-delay 3 --retry-all-errors -o "$ARCHIVE" \
-            "https://tar7.tempfilestorage.link/public/2026-12-27/a101da2f-2254-4322-9297-6ec068a959fe/testing-site.tar.gz"
-          echo "458b8009cd62ae9649e17384524abd5cf7330de8a72f86efeebd3b14694ad0ca  $ARCHIVE" | sha256sum -c -
+            "https://tar3.tempfilestorage.link/public/2026-12-27/13a2ec7a-e4e8-47ff-88cd-459bd444c978/testing-site.tar.gz"
+          echo "a989c671c081c65b2f3da6a10f035c25faa7cd0f093fb30355840484f88983d9  $ARCHIVE" | sha256sum -c -
           rm -rf /tmp/testing-next
           mkdir -p /tmp/testing-next
           tar -xzf "$ARCHIVE" -C /tmp/testing-next
