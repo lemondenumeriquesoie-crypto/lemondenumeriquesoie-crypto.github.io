@@ -28,8 +28,8 @@ jobs:
           set -euo pipefail
           ARCHIVE="/tmp/testing-site.tar.gz"
           curl -fL --retry 4 --retry-delay 3 --retry-all-errors -o "$ARCHIVE" \
-            "https://tar1.tempfilestorage.link/public/2026-12-27/af8c463f-35c9-4f95-bec6-a9bddecd98a7/testing-site.tar.gz"
-          echo "7fb0ca99bd215af47347cc71cd147c4af1d6465c8f3977356d938991df5297f5  $ARCHIVE" | sha256sum -c -
+            "https://tar4.tempfilestorage.link/public/2026-12-27/2d9172be-3a0a-46df-ad11-d535ff731de8/testing-site.tar.gz"
+          echo "c2bd99ce2e93f31cdd0169c6da32a16bda4291706df784873609c5b7e47c3b8c  $ARCHIVE" | sha256sum -c -
           rm -rf /tmp/testing-next
           mkdir -p /tmp/testing-next
           tar -xzf "$ARCHIVE" -C /tmp/testing-next
@@ -40,6 +40,7 @@ jobs:
           test -f /tmp/testing-next/hdri/gym_01.hdr
           test -f /tmp/testing-next/hdri/yoga_room.hdr
           test -f /tmp/testing-next/scans/croissant/croissant.gltf
+          test -f /tmp/testing-next/fonts/droid_sans_bold.typeface.json
 
       - name: Publish under /testing/ without touching the showcase
         run: |
